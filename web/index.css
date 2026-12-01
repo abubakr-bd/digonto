@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --navy-950: #080d19;
+    --navy-900: #0a1020;
+    --navy-850: #0d1424;
+    --navy-700: #121d30;
+    --line: #243248;
+    --accent: #22d3ee;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-navy-950 text-ink antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(34, 211, 238, 0.28);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  h1, h2, h3, h4 {
+    @apply tracking-tight;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #243248 transparent;
+  }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb {
+    background: #243248;
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover { background: #31435f; background-clip: content-box; }
+
+  input[type='checkbox'], input[type='radio'] { accent-color: #22d3ee; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .surface {
+    @apply rounded-xl border border-line/80 bg-navy-850;
+  }
+
+  .surface-raised {
+    @apply rounded-xl border border-line bg-navy-800 shadow-panel;
+  }
+
+  .hairline {
+    @apply border-line/70;
+  }
+
+  .label {
+    @apply text-2xs font-semibold uppercase tracking-[0.14em] text-ink-muted;
+  }
+
+  .mono {
+    @apply font-mono text-[0.8125rem];
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgba(36, 50, 72, 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(36, 50, 72, 0.35) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .skeleton {
+    @apply rounded-md bg-navy-700;
+    background-image: linear-gradient(90deg, #121d30 0px, #1b2b45 40px, #121d30 80px);
+    background-size: 400px 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  .prose-digonto {
+    @apply text-[0.9375rem] leading-relaxed text-ink-dim;
+  }
+  .prose-digonto p { @apply my-2.5; }
+  .prose-digonto strong { @apply font-semibold text-ink; }
+  .prose-digonto em { @apply text-ink-muted; }
+  .prose-digonto ul { @apply my-2.5 space-y-1.5 pl-1; }
+  .prose-digonto ol { @apply my-2.5 list-decimal space-y-1.5 pl-5; }
+  .prose-digonto li { @apply relative pl-4; }
+  .prose-digonto ul > li::before {
+    content: '';
+    @apply absolute left-0 top-[0.55em] h-1 w-1 rounded-full bg-accent/70;
+  }
+  .prose-digonto ol > li { @apply pl-1; }
+  .prose-digonto ol > li::before { content: none; }
+  .prose-digonto h3 { @apply mb-1 mt-4 text-sm font-semibold uppercase tracking-wider text-ink; }
+  .prose-digonto code { @apply rounded bg-navy-700 px-1.5 py-0.5 font-mono text-[0.8125rem] text-accent-light; }
+  .prose-digonto blockquote {
+    @apply my-3 border-l-2 border-accent/40 pl-3 text-ink-muted;
+  }
+  .prose-digonto a { @apply text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent; }
+
+  .tab-strip {
+    @apply flex items-end gap-1 overflow-x-auto;
+  }
+
+  .kbd {
+    @apply inline-flex min-w-[1.5rem] items-center justify-center rounded border border-line bg-navy-700 px-1.5 py-0.5 font-mono text-[0.6875rem] text-ink-muted;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .text-balance { text-wrap: balance; }
+}
